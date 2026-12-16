@@ -1,0 +1,545 @@
+{
+  "convention": "Var[A] = alpha^2 * A * T_ref / dt;  A = total ROI activity [MBq], physical (not decay corrected); dt, T_ref in s. At dt = T_ref: alpha = sigma / sqrt(A).",
+  "T_ref": 10.0,
+  "estimator": "constant_decay_corrected",
+  "source": {
+    "data": "patients P1, P3",
+    "radionuclide": "F^18^[^18^Fluorine]",
+    "positron_fraction": 0.9673,
+    "scanner": "1232",
+    "recon": "TOF-OP-OSEM 4i 8s",
+    "geometry": "SAFOV reconstruction of the LAFOV acquisitions",
+    "frames": "/home/msabouri/Projects/03-Curve-Fitting/PYCNO/Private-PyCNO/testing/Maziar/Other/Alpha estimation/Patients-SAFOV",
+    "masks": "/home/msabouri/Projects/03-Curve-Fitting/PYCNO/Private-PyCNO/testing/Maziar/Other/Alpha estimation/Patients/<P>/Masks (LAFOV)"
+  },
+  "radionuclide_translation": "alpha_X = alpha_src * sqrt(PF_src / PF_X); first order, ignores prompt-gamma background and randoms",
+  "positron_fraction": {
+    "18F": 0.9673,
+    "68Ga": 0.8891,
+    "64Cu": 0.1749,
+    "89Zr": 0.2274,
+    "44Sc": 0.9428
+  },
+  "aggregated": {
+    "SG": {
+      "method": "mean over patients",
+      "alpha": 0.006680445519519551,
+      "sd": 0.00048590010869942375,
+      "cv_%": 7.273468622409619,
+      "n": 2,
+      "per_patient": {
+        "P1": 0.006336862257678908,
+        "P3": 0.007024028781360194
+      }
+    },
+    "Kidney": {
+      "method": "mean over patients",
+      "alpha": 0.015194231335931636,
+      "sd": 0.0006164535417197512,
+      "cv_%": 4.0571551669214685,
+      "n": 2,
+      "per_patient": {
+        "P1": 0.014758332856295136,
+        "P3": 0.015630129815568137
+      }
+    },
+    "Body": {
+      "method": "mean over patients",
+      "alpha": 0.024923416115679622,
+      "sd": 0.0008523721165650458,
+      "cv_%": 3.4199650345235306,
+      "n": 2,
+      "per_patient": {
+        "P1": 0.024320698011962148,
+        "P3": 0.025526134219397097
+      }
+    },
+    "Lesion": {
+      "method": "intra-patient mean, then inter-patient mean",
+      "alpha": 0.010209297166676345,
+      "sd": 0.0035700063321061648,
+      "cv_%": 34.96818903223665,
+      "n": 2,
+      "per_patient": {
+        "P1": 0.012733672852987528,
+        "P3": 0.007684921480365162
+      }
+    },
+    "Lesion_all": {
+      "method": "mean of all lesions",
+      "alpha": 0.009367838604572618,
+      "sd": 0.0031138343750345596,
+      "cv_%": 33.239624490484275,
+      "n": 6
+    }
+  },
+  "compartments": {
+    "SG": {
+      "alpha": 0.006680445519519551,
+      "source": "SG: mean over patients",
+      "sd_between_patients": 0.00048590010869942375
+    },
+    "Kidney": {
+      "alpha": 0.015194231335931636,
+      "source": "Kidney: mean over patients",
+      "sd_between_patients": 0.0006164535417197512
+    },
+    "Rest+Blood": {
+      "alpha": 0.024923416115679622,
+      "source": "Body: mean over patients",
+      "sd_between_patients": 0.0008523721165650458
+    },
+    "Tumor1": {
+      "alpha": 0.010209297166676345,
+      "source": "Lesion: intra-patient mean, then inter-patient mean",
+      "sd_between_patients": 0.0035700063321061648
+    },
+    "TumorRest": {
+      "alpha": 0.010209297166676345,
+      "source": "Lesion: intra-patient mean, then inter-patient mean",
+      "sd_between_patients": 0.0035700063321061648
+    }
+  },
+  "alpha_by_rp": {
+    "18F": {
+      "SG": 0.006680445519519551,
+      "Kidney": 0.015194231335931636,
+      "Rest+Blood": 0.024923416115679622,
+      "Tumor1": 0.010209297166676345,
+      "TumorRest": 0.010209297166676345
+    },
+    "68Ga": {
+      "SG": 0.006968041287918825,
+      "Kidney": 0.015848348882961324,
+      "Rest+Blood": 0.025996378837698685,
+      "Tumor1": 0.010648811365974536,
+      "TumorRest": 0.010648811365974536
+    },
+    "64Cu": {
+      "SG": 0.01571054010616849,
+      "Kidney": 0.03573258401525347,
+      "Rest+Blood": 0.058612906478170225,
+      "Tumor1": 0.024009412564507573,
+      "TumorRest": 0.024009412564507573
+    },
+    "89Zr": {
+      "SG": 0.013778146249127057,
+      "Kidney": 0.03133748204035819,
+      "Rest+Blood": 0.05140352859196445,
+      "Tumor1": 0.02105625875583544,
+      "TumorRest": 0.02105625875583544
+    },
+    "44Sc": {
+      "SG": 0.00676668926430616,
+      "Kidney": 0.0153903870273052,
+      "Rest+Blood": 0.025245174407459797,
+      "Tumor1": 0.010341097960009784,
+      "TumorRest": 0.010341097960009784
+    }
+  },
+  "patients": [
+    {
+      "patient": "P1",
+      "meta": {
+        "units": "BQML",
+        "decay_correction": "START",
+        "corrected_image": [
+          "NORM",
+          "DTIM",
+          "ATTN",
+          "SCAT",
+          "DECY",
+          "RAN"
+        ],
+        "half_life_s": 6586.2,
+        "positron_fraction": 0.9673,
+        "radionuclide": "F^18^[^18^Fluorine]",
+        "radiopharmaceutical": "Fluorodeoxyglucose",
+        "manufacturer": "SIEMENS",
+        "model": "1232",
+        "recon": "TOF-OP-OSEM 4i 8s"
+      },
+      "n_frames": 30,
+      "frame_duration_s": [
+        10.0
+      ],
+      "frames_overlap": false,
+      "timing_check": {
+        "decay_reference_offset_s": -0.0003052569172536934,
+        "max_abs_start_discrepancy_s": 0.046689180526167995,
+        "per_frame_discrepancy_s": [
+          0.035,
+          0.001,
+          -0.043,
+          -0.002,
+          0.027,
+          0.046,
+          -0.04,
+          -0.041,
+          0.04,
+          0.017,
+          -0.016,
+          0.034,
+          -0.021,
+          0.008,
+          0.027,
+          0.034,
+          0.032,
+          0.018,
+          -0.006,
+          -0.04,
+          0.009,
+          -0.047,
+          -0.019,
+          -0.003,
+          0.003,
+          -0.001,
+          -0.016,
+          -0.042,
+          0.015,
+          -0.032
+        ]
+      },
+      "whole_image_max_rel_dev": 0.009302045854207797,
+      "rois": [
+        {
+          "patient": "P1",
+          "roi": "Kidney",
+          "group": "Kidney",
+          "volume_ml": 241.75366577999384,
+          "A_mean_MBq": 1.8346024432628265,
+          "alpha": 0.014758332856295136,
+          "alpha_ci95": [
+            0.011753638602772032,
+            0.019839850879000573
+          ],
+          "alpha_dc_units": 0.014875591790839096,
+          "A_mean_dc_MBq": 1.8636855915358697,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.2508553549718133,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": -0.1428748786582095,
+          "drift_%": -0.4738290194462813,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.010895980499878954
+        },
+        {
+          "patient": "P1",
+          "roi": "SG",
+          "group": "SG",
+          "volume_ml": 17.172092519999563,
+          "A_mean_MBq": 0.08613307959505193,
+          "alpha": 0.006336862257678908,
+          "alpha_ci95": [
+            0.005046721033977368,
+            0.008518740121753644
+          ],
+          "alpha_dc_units": 0.006387210337229798,
+          "A_mean_dc_MBq": 0.08750829090708075,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.9749365665936636,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.17020967781172325,
+          "drift_%": 2.531151826518374,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.021591821413263976
+        },
+        {
+          "patient": "P1",
+          "roi": "Body",
+          "group": "Body",
+          "volume_ml": 42206.42222279892,
+          "A_mean_MBq": 110.32422654561846,
+          "alpha": 0.024320698011962148,
+          "alpha_ci95": [
+            0.019369172506353102,
+            0.03269468350720368
+          ],
+          "alpha_dc_units": 0.02451393251642934,
+          "A_mean_dc_MBq": 112.07497562790725,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.697576843359452,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.16071449504864477,
+          "drift_%": 0.018470640034462527,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.0023154776293139666
+        },
+        {
+          "patient": "P1",
+          "roi": "Lesion ROI-2",
+          "group": "Lesion",
+          "volume_ml": 0.7886973599999798,
+          "A_mean_MBq": 0.010891019194382307,
+          "alpha": 0.015016435429825378,
+          "alpha_ci95": [
+            0.011959193281695396,
+            0.0201868220863983
+          ],
+          "alpha_dc_units": 0.015135745058920673,
+          "A_mean_dc_MBq": 0.011063526770501854,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.2935605871044045,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": -0.24172666789358938,
+          "drift_%": 0.560135392988026,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.14389065557207373
+        },
+        {
+          "patient": "P1",
+          "roi": "Lesion ROI-3",
+          "group": "Lesion",
+          "volume_ml": 2.9038402799999257,
+          "A_mean_MBq": 0.047905220817086994,
+          "alpha": 0.010450910276149677,
+          "alpha_ci95": [
+            0.008323177397605871,
+            0.01404931732110798
+          ],
+          "alpha_dc_units": 0.010533945576676395,
+          "A_mean_dc_MBq": 0.04867018705126211,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.5718338305442714,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": -0.002753247073483135,
+          "drift_%": 2.6856269070271166,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.047748825778022044
+        }
+      ]
+    },
+    {
+      "patient": "P3",
+      "meta": {
+        "units": "BQML",
+        "decay_correction": "START",
+        "corrected_image": [
+          "NORM",
+          "DTIM",
+          "ATTN",
+          "SCAT",
+          "DECY",
+          "RAN"
+        ],
+        "half_life_s": 6586.2,
+        "positron_fraction": 0.9673,
+        "radionuclide": "F^18^[^18^Fluorine]",
+        "radiopharmaceutical": "Fluorodeoxyglucose",
+        "manufacturer": "SIEMENS",
+        "model": "1232",
+        "recon": "TOF-OP-OSEM 4i 8s"
+      },
+      "n_frames": 30,
+      "frame_duration_s": [
+        10.0
+      ],
+      "frames_overlap": false,
+      "timing_check": {
+        "decay_reference_offset_s": -0.0003052569172536934,
+        "max_abs_start_discrepancy_s": 0.046689180526167995,
+        "per_frame_discrepancy_s": [
+          0.035,
+          0.001,
+          -0.043,
+          -0.002,
+          0.027,
+          0.046,
+          -0.04,
+          -0.041,
+          0.04,
+          0.017,
+          -0.016,
+          0.034,
+          -0.021,
+          0.008,
+          0.027,
+          0.034,
+          0.032,
+          0.018,
+          -0.006,
+          -0.04,
+          0.009,
+          -0.047,
+          -0.019,
+          -0.003,
+          0.003,
+          -0.001,
+          -0.016,
+          -0.042,
+          0.015,
+          -0.032
+        ]
+      },
+      "whole_image_max_rel_dev": 0.01426076565017198,
+      "rois": [
+        {
+          "patient": "P3",
+          "roi": "Kidney",
+          "group": "Kidney",
+          "volume_ml": 125.3849552999968,
+          "A_mean_MBq": 1.287571356650568,
+          "alpha": 0.015630129815568137,
+          "alpha_ci95": [
+            0.012447943745098436,
+            0.021011820764566928
+          ],
+          "alpha_dc_units": 0.015754315412058156,
+          "A_mean_dc_MBq": 1.3081336830120653,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.1391310277697095,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.7015090514841781,
+          "drift_%": 2.4062583304399476,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.013774534517112871
+        },
+        {
+          "patient": "P3",
+          "roi": "SG",
+          "group": "SG",
+          "volume_ml": 17.799465419999546,
+          "A_mean_MBq": 0.0968556332193829,
+          "alpha": 0.007024028781360194,
+          "alpha_ci95": [
+            0.005593985217399544,
+            0.009442508510204286
+          ],
+          "alpha_dc_units": 0.007079836584255565,
+          "A_mean_dc_MBq": 0.09839362798999926,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.364420339979711,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.01598125724298484,
+          "drift_%": 0.08271273677722402,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.022569598851010984
+        },
+        {
+          "patient": "P3",
+          "roi": "Body",
+          "group": "Body",
+          "volume_ml": 40045.35560651898,
+          "A_mean_MBq": 116.11807899685856,
+          "alpha": 0.025526134219397097,
+          "alpha_ci95": [
+            0.02032919025895739,
+            0.03431516969846451
+          ],
+          "alpha_dc_units": 0.025728946239612225,
+          "A_mean_dc_MBq": 117.96123702568858,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 3.3076755351173484,
+          "n_frames_abs_z_gt3": 1,
+          "lag1_autocorr_white": 0.09792034327940566,
+          "drift_%": 0.04229842168830267,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.0023688367238035154
+        },
+        {
+          "patient": "P3",
+          "roi": "Lesion ROI-1",
+          "group": "Lesion",
+          "volume_ml": 0.46604843999998813,
+          "A_mean_MBq": 0.011131411112882541,
+          "alpha": 0.00625390437536196,
+          "alpha_ci95": [
+            0.004980652801372843,
+            0.008407218581317329
+          ],
+          "alpha_dc_units": 0.006303593332165909,
+          "A_mean_dc_MBq": 0.011310202226650511,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 1.9304872885759192,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.1015103853596513,
+          "drift_%": 5.399639750009944,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.059275622708704394
+        },
+        {
+          "patient": "P3",
+          "roi": "Lesion ROI-2",
+          "group": "Lesion",
+          "volume_ml": 1.720794239999956,
+          "A_mean_MBq": 0.03071647440092541,
+          "alpha": 0.007216991424591136,
+          "alpha_ci95": [
+            0.005747662004232869,
+            0.009701911120526
+          ],
+          "alpha_dc_units": 0.007274332367724796,
+          "A_mean_dc_MBq": 0.03120707790712109,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 1.6734139759527975,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.14842152431326808,
+          "drift_%": 2.3376686083075082,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.041178498427837176
+        },
+        {
+          "patient": "P3",
+          "roi": "Lesion ROI-3",
+          "group": "Lesion",
+          "volume_ml": 1.5773947199999596,
+          "A_mean_MBq": 0.025962861558901644,
+          "alpha": 0.008606796181402516,
+          "alpha_ci95": [
+            0.006854512147743941,
+            0.011570246751288118
+          ],
+          "alpha_dc_units": 0.008675179498129093,
+          "A_mean_dc_MBq": 0.02637710609456114,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.0903505609048887,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": 0.006607040685397213,
+          "drift_%": 0.6188726459420257,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.0534152468455345
+        },
+        {
+          "patient": "P3",
+          "roi": "Lesion ROI-4",
+          "group": "Lesion",
+          "volume_ml": 0.8066222999999794,
+          "A_mean_MBq": 0.021280458448398258,
+          "alpha": 0.008661993940105035,
+          "alpha_ci95": [
+            0.006898472025447586,
+            0.011644449936171966
+          ],
+          "alpha_dc_units": 0.008730815817910135,
+          "A_mean_dc_MBq": 0.021619402721943702,
+          "decay_factor_mean": 1.0159536666666666,
+          "dof": 29,
+          "max_abs_white_resid": 2.2414834566387767,
+          "n_frames_abs_z_gt3": 0,
+          "lag1_autocorr_white": -0.2648976216853529,
+          "drift_%": -0.44489198179346046,
+          "estimator": "constant_decay_corrected",
+          "cv_at_T_ref": 0.05937824887504577
+        }
+      ]
+    }
+  ],
+  "ratio_to_lafov": {
+    "SG": 1.1957286037461052,
+    "Kidney": 1.0811196399750276,
+    "Body": 0.9622100520297888,
+    "Lesion": 1.4019002589471814,
+    "Lesion_all": 1.4427302284392212
+  }
+}

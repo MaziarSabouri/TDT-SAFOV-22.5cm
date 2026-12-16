@@ -1,0 +1,16 @@
+# paper (edited in Overleaf) and run outputs — not code
+TDT-SAFOV-PAPER/
+results_SAFOV*/
+cgn_results_SAFOV*/
+paper_analysis*/
+tumor_growth_settings.csv
+*.log
+# α calibration: staged symlinks to the patient data and per-ROI caches stay local
+alpha_calibration_safov/_inputs/
+*.npz
+Parameter information/
+__pycache__/
+TDT-SAFOV-26cm-PAPER/
+*.zip
+results_late_window_SAFOV*/
+Results_*/
