@@ -1,0 +1,168 @@
+# root: /home/jhubadmin/Projects/PyCNO/TDT-SAFOV-22.5cm/cgn_results_SAFOV_noprior
+# protocols: 420
+
+=== SELECTION (measurement error, delta=5, all arms A-D)
+   Kidney: best=p03_t35min_A_L dropped=147 (dyn 141, dyn+late 6)
+   SG: best=p10_60min_D dropped=5 (dyn 0, dyn+late 5)
+   TumorRest: best=p10_t35min_D dropped=112 (dyn 0, dyn+late 112)
+   Tumor1: best=p09_t20min_A_L dropped=1 (dyn 0, dyn+late 1)
+   ties: 155   selected: p01_6min_soc_D
+
+[selected] p01_6min_soc_D (dyn+late) = 1 pass (0-6 min) + SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=23.1  SG=13.6  TumorRest=32.1  Tumor1=48.3  RedMarrow=0.0
+   clin42    : Kidney=24.4  SG=15.9  TumorRest=32.8  Tumor1=50.7
+   clin42 med: Kidney=-2.2[-19.2,20.9]  SG=2.5[-10.3,15.5]  TumorRest=1.1[-23.8,27.1]  Tumor1=4.8[-39.0,54.7]
+
+[selected_armA] p05_30min_A_L (dyn+late) = 5 passes (0-30 min) + delayed 8.00 h [A,L]
+   meas MAPE : Kidney=25.4  SG=13.2  TumorRest=33.5  Tumor1=51.4  RedMarrow=0.0
+   clin42    : Kidney=27.5  SG=15.8  TumorRest=35.6  Tumor1=56.1
+   clin42 med: Kidney=4.3[-18.7,29.2]  SG=0.7[-10.3,16.8]  TumorRest=-1.5[-31.1,31.9]  Tumor1=14.8[-35.9,60.5]
+
+[selected_dyn_only] p01_t60min (dyn) = 1 pass (60-66 min)
+   meas MAPE : Kidney=33.3  SG=28.0  TumorRest=50.6  Tumor1=76.2  RedMarrow=0.8
+   clin42    : Kidney=32.8  SG=28.4  TumorRest=50.4  Tumor1=80.4
+   clin42 med: Kidney=-29.7[-41.5,-11.5]  SG=-22.0[-32.7,-6.8]  TumorRest=-35.9[-54.7,-2.5]  Tumor1=22.2[-18.8,89.3]
+
+[docx_6pass_dyn] p06_36min (dyn) = 6 passes (0-36 min)
+   meas MAPE : Kidney=37.1  SG=30.8  TumorRest=49.4  Tumor1=54.9  RedMarrow=0.1
+   clin42    : Kidney=37.0  SG=31.5  TumorRest=50.7  Tumor1=58.7
+   clin42 med: Kidney=-1.3[-31.9,37.4]  SG=-1.1[-24.6,39.1]  TumorRest=-1.6[-48.7,41.1]  Tumor1=10.0[-34.0,71.1]
+
+[soc_only_dyn] soc (dyn) = SoC pass 60-75 min
+   meas MAPE : Kidney=36.0  SG=30.3  TumorRest=53.3  Tumor1=98.8  RedMarrow=0.2
+   clin42    : Kidney=36.1  SG=31.1  TumorRest=53.3  Tumor1=102.3
+   clin42 med: Kidney=-9.4[-34.4,32.6]  SG=-4.8[-23.6,33.8]  TumorRest=-21.3[-49.3,34.4]  Tumor1=13.6[-40.2,91.9]
+
+[armB_soc_D] soc_D (dyn+late) = SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=22.9  SG=14.1  TumorRest=38.6  Tumor1=51.4  RedMarrow=0.0
+   clin42    : Kidney=24.2  SG=16.4  TumorRest=39.4  Tumor1=53.9
+   clin42 med: Kidney=-1.3[-18.7,21.9]  SG=3.3[-10.0,17.6]  TumorRest=-2.6[-37.3,32.2]  Tumor1=-10.7[-44.8,46.0]
+
+[armB_soc_AL] soc_A_L (dyn+late) = SoC pass 60-75 min + delayed 7.25 h [A,L]
+   meas MAPE : Kidney=23.6  SG=13.4  TumorRest=37.1  Tumor1=49.9  RedMarrow=0.0
+   clin42    : Kidney=25.2  SG=16.6  TumorRest=38.4  Tumor1=52.5
+   clin42 med: Kidney=3.9[-19.8,24.1]  SG=2.7[-8.7,19.1]  TumorRest=-2.0[-37.2,32.3]  Tumor1=-8.9[-42.4,44.1]
+
+[armC_1pass_soc_D] p01_6min_soc_D (dyn+late) = 1 pass (0-6 min) + SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=23.1  SG=13.6  TumorRest=32.1  Tumor1=48.3  RedMarrow=0.0
+   clin42    : Kidney=24.4  SG=15.9  TumorRest=32.8  Tumor1=50.7
+   clin42 med: Kidney=-2.2[-19.2,20.9]  SG=2.5[-10.3,15.5]  TumorRest=1.1[-23.8,27.1]  Tumor1=4.8[-39.0,54.7]
+
+[armC_6pass_soc_D] p06_36min_soc_D (dyn+late) = 6 passes (0-36 min) + SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=22.4  SG=13.5  TumorRest=28.8  Tumor1=49.2  RedMarrow=0.0
+   clin42    : Kidney=24.0  SG=15.7  TumorRest=29.8  Tumor1=51.7
+   clin42 med: Kidney=-2.0[-19.9,19.4]  SG=2.0[-9.8,14.7]  TumorRest=-1.0[-23.6,24.0]  Tumor1=4.5[-38.2,54.3]
+
+[docx_6pass_A_L] p06_36min_A_L (dyn+late) = 6 passes (0-36 min) + delayed 7.60 h [A,L]
+   meas MAPE : Kidney=23.8  SG=12.2  TumorRest=32.7  Tumor1=46.3  RedMarrow=0.0
+   clin42    : Kidney=26.2  SG=15.1  TumorRest=34.6  Tumor1=48.7
+   clin42 med: Kidney=2.0[-19.9,28.7]  SG=1.6[-10.4,12.6]  TumorRest=2.6[-27.0,27.2]  Tumor1=-2.9[-36.6,43.1]
+
+[docx_6pass_D] p06_36min_D (dyn+late) = 6 passes (0-36 min) + delayed 6.10 h [D]
+   meas MAPE : Kidney=23.1  SG=13.2  TumorRest=34.4  Tumor1=47.3  RedMarrow=0.0
+   clin42    : Kidney=25.4  SG=16.1  TumorRest=35.9  Tumor1=49.8
+   clin42 med: Kidney=4.6[-15.2,27.3]  SG=0.5[-10.2,13.1]  TumorRest=2.3[-26.7,29.9]  Tumor1=3.5[-35.7,45.0]
+
+[docx_6pass_soc_A_L] p06_36min_soc_A_L (dyn+late) = 6 passes (0-36 min) + SoC pass 60-75 min + delayed 7.25 h [A,L]
+   meas MAPE : Kidney=24.2  SG=12.5  TumorRest=27.3  Tumor1=48.8  RedMarrow=0.0
+   clin42    : Kidney=25.3  SG=15.6  TumorRest=28.9  Tumor1=52.0
+   clin42 med: Kidney=1.8[-21.7,24.0]  SG=1.5[-8.8,18.3]  TumorRest=0.2[-23.3,22.2]  Tumor1=1.6[-39.1,50.9]
+
+[docx_6pass_soc_D] p06_36min_soc_D (dyn+late) = 6 passes (0-36 min) + SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=22.4  SG=13.5  TumorRest=28.8  Tumor1=49.2  RedMarrow=0.0
+   clin42    : Kidney=24.0  SG=15.7  TumorRest=29.8  Tumor1=51.7
+   clin42 med: Kidney=-2.0[-19.9,19.4]  SG=2.0[-9.8,14.7]  TumorRest=-1.0[-23.6,24.0]  Tumor1=4.5[-38.2,54.3]
+
+=== GAIN from the delayed pass: p01_6min_soc -> p01_6min_soc_D (clinical 42 d)
+   Kidney: 39.0 -> 24.4  (+14.6, p=6.5e-17)
+   SG: 33.5 -> 15.9  (+17.6, p=2.37e-27)
+   TumorRest: 50.1 -> 32.8  (+17.2, p=6.58e-14)
+   Tumor1: 53.6 -> 50.7  (+2.9, p=0.118)
+
+=== GAIN, docx 6-pass arm A: p06_36min -> p06_36min_D
+   Kidney: 37.0 -> 25.4  (+11.6, p=6.18e-10)
+   SG: 31.5 -> 16.1  (+15.4, p=1.87e-23)
+   TumorRest: 50.7 -> 35.9  (+14.7, p=1.32e-10)
+   Tumor1: 58.7 -> 49.8  (+8.8, p=0.437)
+
+=== INTERVAL (selected, clinical scenario)
+   dt      Kidney          SG   TumorRest      Tumor1
+     0       23.7        15.0        31.9        49.2
+    14       23.9        15.1        32.1        49.6
+    28       24.1        15.4        32.4        50.1
+    42       24.4        15.9        32.8        50.7
+    56       24.9        16.6        33.4        51.5
+    70       25.5        17.5        34.1        52.5
+    84       26.4        18.6        35.1        53.8
+
+=== ARM D: N passes + delayed pass (D criterion), start t0 varied
+     t0   Kidneys  Salivary         RTB  Primary t   late_h  protocol
+   -- 1 pass(es) --
+        0      35.8       30.4       46.7       57.6    4.10  p01_6min_D
+        5      29.1       22.4       47.2       62.5    4.68  p01_t05min_D
+       10      26.1       20.4       48.4       54.4    5.27  p01_t10min_D
+       15      25.0       19.4       45.1       56.0    5.35  p01_t15min_D
+       20      26.8       16.5       45.1       53.8    5.43  p01_t20min_D
+       25      27.2       14.6       40.0       53.3    6.02  p01_t25min_D
+       30      26.2       16.7       42.5       50.7    6.10  p01_t30min_D
+       35      26.1       16.5       44.2       53.4    6.18  p01_t35min_D
+       40      26.2       16.5       43.1       55.9    6.27  p01_t40min_D
+       45      27.3       17.4       42.5       52.6    6.35  p01_t45min_D
+       50      24.2       15.4       42.8       48.1    6.43  p01_t50min_D
+       55      26.6       15.1       41.0       52.7    6.02  p01_t55min_D
+       60      26.8       18.2       43.9       43.4    6.10  p01_t60min_D
+   -- 3 pass(es) --
+        0      28.5       19.4       42.7       51.6    5.80  p03_18min_D
+        5      26.0       16.8       40.1       53.7    5.88  p03_t05min_D
+       10      26.9       16.7       39.4       52.9    5.97  p03_t10min_D
+       15      24.2       14.4       40.1       53.7    6.05  p03_t15min_D
+       20      25.9       16.0       38.2       53.8    6.13  p03_t20min_D
+       25      26.2       14.8       36.8       53.7    6.22  p03_t25min_D
+       30      27.1       17.3       40.3       52.9    6.30  p03_t30min_D
+       35      24.8       15.1       39.8       48.8    6.38  p03_t35min_D
+       40      22.8       15.6       38.4       54.3    6.47  p03_t40min_D
+       45      27.3       14.8       36.0       50.7    6.55  p03_t45min_D
+       50      26.8       15.8       36.9       51.8    6.63  p03_t50min_D
+       55      24.6       15.7       36.6       54.7    6.72  p03_t55min_D
+       60      28.0       18.1       40.2       49.1    6.30  p03_t60min_D
+   -- 6 pass(es) --
+        0      25.4       16.1       35.9       49.8    6.10  p06_36min_D
+        5      24.7       15.8       34.7       55.7    6.18  p06_t05min_D
+       10      25.4       15.1       36.6       54.3    6.27  p06_t10min_D
+       15      27.0       16.5       34.8       53.3    6.35  p06_t15min_D
+       20      24.2       15.0       31.4       49.7    6.43  p06_t20min_D
+       25      24.1       15.8       33.2       50.1    6.52  p06_t25min_D
+       30      27.1       16.3       31.9       52.4    6.60  p06_t30min_D
+       35      25.5       15.3       32.2       49.6    6.68  p06_t35min_D
+       40      25.1       15.5       32.8       52.3    6.27  p06_t40min_D
+       45      27.0       17.2       36.9       52.0    6.35  p06_t45min_D
+       50      24.5       15.3       32.5       49.5    6.43  p06_t50min_D
+       55      24.5       16.7       35.3       51.2    6.52  p06_t55min_D
+       60      27.6       17.6       33.6       55.9    6.60  p06_t60min_D
+
+[selected_armD] p03_t05min_A_L (dyn+late) = 3 passes (5-23 min) + delayed 8.38 h [A,L]
+   meas MAPE : Kidney=25.6  SG=14.4  TumorRest=32.7  Tumor1=47.3  RedMarrow=0.1
+   clin42    : Kidney=28.2  SG=17.6  TumorRest=33.6  Tumor1=49.9
+   clin42 med: Kidney=0.8[-19.4,28.6]  SG=-0.0[-10.5,18.7]  TumorRest=1.9[-28.5,27.5]  Tumor1=-4.5[-41.6,41.4]
+
+[selected_armB] soc_D (dyn+late) = SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=22.9  SG=14.1  TumorRest=38.6  Tumor1=51.4  RedMarrow=0.0
+   clin42    : Kidney=24.2  SG=16.4  TumorRest=39.4  Tumor1=53.9
+   clin42 med: Kidney=-1.3[-18.7,21.9]  SG=3.3[-10.0,17.6]  TumorRest=-2.6[-37.3,32.2]  Tumor1=-10.7[-44.8,46.0]
+
+[selected_armC] p01_6min_soc_D (dyn+late) = 1 pass (0-6 min) + SoC pass 60-75 min + delayed 6.25 h [D]
+   meas MAPE : Kidney=23.1  SG=13.6  TumorRest=32.1  Tumor1=48.3  RedMarrow=0.0
+   clin42    : Kidney=24.4  SG=15.9  TumorRest=32.8  Tumor1=50.7
+   clin42 med: Kidney=-2.2[-19.2,20.9]  SG=2.5[-10.3,15.5]  TumorRest=1.1[-23.8,27.1]  Tumor1=4.8[-39.0,54.7]
+
+=== POWER to detect the delayed-pass gain (p01_6min_soc vs p01_6min_soc_D)
+     n    Kidneys  Salivary         RTB  Primary t
+     20        60%        90%        48%         1%
+     30        77%        98%        70%         1%
+     50        96%       100%        90%         1%
+    100       100%       100%       100%         3%
+    150       100%       100%       100%         6%
+    200       100%       100%       100%         9%
+    300       100%       100%       100%        18%
+
+# wrote numbers22.json and figures to /home/jhubadmin/Projects/PyCNO/TDT-SAFOV-22.5cm/report_22.5cm/figures

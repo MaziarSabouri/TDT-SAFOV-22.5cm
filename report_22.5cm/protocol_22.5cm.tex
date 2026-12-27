@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{booktabs,array,graphicx,amsmath,xcolor,caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{titlesec}\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\newcommand{\iso}[2]{\textsuperscript{#1}#2}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\title{\vspace{-1.2cm}Imaging protocol for \iso{68}{Ga}-PSMA dosimetry\\on a 22.5-cm PET/CT}
+\author{Virtual theranostic trial, 22.5-cm SAFOV geometry}
+\date{17 December 2026 \quad\textbar\quad supersedes the version of 14 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}\noindent\small
+This revision replaces the 14 December 2026 protocol. It rests on a larger simulation
+(420 protocols instead of 156) that added three new protocol families: the routine
+standard-of-care (SoC) whole-body pass at 60 min, that pass combined with dynamic
+passes, and dynamic blocks that start later than the injection. It also widens the
+search for the delayed pass from five to ten physical half-lives. Three conclusions
+change: the recommended dynamic scan shrinks from six passes to one, the delayed pass
+moves from 5.6 to 6.25 h and is no longer pinned to the edge of the search window, and
+the quantity previously reported as ``red bone marrow'' is in fact the remaining tumour
+burden (RTB). All results below come from fits without a population prior.
+\end{abstract}
+
+\section{Recommendation in brief}
+
+For a study that predicts [\iso{177}{Lu}]Lu-PSMA therapy doses from a
+\iso{68}{Ga}-PSMA-11 PET on a 22.5-cm scanner, the simulations now point to
+\textbf{three whole-body passes}:
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{One dynamic pass}, starting at the moment of injection:
+      6 beds, 1-min slot each (45~s acquisition + 15~s bed move), so the pass takes
+      6~min and ends at 6~min p.i.
+\item \textbf{The routine static pass} you already acquire, at
+      60~min p.i.: 6 beds, 2.5-min slot each (135~s acquisition + 15~s move),
+      15~min in total, 60--75~min p.i.
+      This adds no scanner time to your current practice.
+\item \textbf{One delayed pass} in the same 15-min format,
+      starting 6.25~h after injection.
+\item \textbf{PET-to-therapy interval}: as soon as practical, and within 6 weeks.
+\end{enumerate}
+
+The added burden over current practice is one 6-min pass at injection and
+one 15-min pass later the same day. The previous version asked
+for 36~min of dynamic scanning; this one asks for
+6.
+
+\begin{table}[h]\centering\small
+\caption{Predicted accuracy of the recommended protocol (clinical scenario, therapy 42 days after the PET).}
+\begin{tabular}{@{}l r r@{}}\toprule
+Region & MAPE (\%) & Median relative error (\%) [IQR] \\ \midrule
+Kidneys & 24.4 & -2.2 [-19.2, 20.9] \\
+Salivary glands & 15.9 & 2.5 [-10.3, 15.5] \\
+RTB & 32.8 & 1.1 [-23.8, 27.1] \\
+Primary tumour & 50.7 & 4.8 [-39.0, 54.7] \\
+\bottomrule\end{tabular}\end{table}
+
+The predictions are close to unbiased: the median error is within
+4.8\,\% of zero in every region. The spread is
+wide, especially for the primary tumour, so single-patient predictions remain uncertain.
+
+\section{What changed since the 14 December version}
+\begin{enumerate}\itemsep3pt
+\item \textbf{Three new protocol families.} The earlier run tested only dynamic
+blocks starting at injection. This run adds the routine SoC pass, dynamic passes combined
+with it, and dynamic blocks that start later (Section~\ref{sec:families}).
+420 protocols were fitted instead of 156.
+\item \textbf{One dynamic pass replaces six.} Once the routine pass at
+60~min is used, extra dynamic passes buy very little: across 1 to 10 passes the
+kidney error moves only between 24.0 and 25.5\,\%
+(Section~\ref{sec:passes}).
+\item \textbf{The delayed pass moves to 6.25~h and is no longer at the
+search limit.} The window was widened from five to ten half-lives
+(11.28~h for
+\iso{68}{Ga}); the optimum is now interior (Section~\ref{sec:late}).
+\item \textbf{The ``red bone marrow'' column was RTB.} The quantity reported under
+that name in the previous version is the remaining tumour burden. Red-marrow dose cannot
+be assessed by this study at all (Section~\ref{sec:caveats}).
+\end{enumerate}
+\section{The protocol families tested}\label{sec:families}
+Four families (``arms'') were simulated and fitted. Arm~A is the design of the
+previous version; arms B, C and D are new.
+\begin{table}[h]\centering\small
+\caption{The four protocol families. Every base protocol was fitted with and without one delayed pass; the delayed start was placed separately by each of the D-, A- and L-optimal criteria.}
+\begin{tabular}{@{}c l c@{}}\toprule
+Arm & Dynamic part & Base protocols \\ \midrule
+A & 1--10 passes from injection (6--60 min) & 10 \\
+B \textit{(new)} & none --- the routine pass at 60--75~min only & 1 \\
+C \textit{(new)} & 1--10 passes from injection \textbf{+} the routine pass & 10 \\
+D \textit{(new)} & 1--10 passes starting at $t_0 = 5, 10, \ldots, 60$ min & 120 \\
+\midrule \multicolumn{2}{@{}l}{Total} & 141 bases, 420 protocols \\
+\bottomrule\end{tabular}\end{table}
+
+The selection rule compares protocols region by region in the order kidneys, salivary
+glands, RTB, primary tumour. A protocol is excluded only if a paired Wilcoxon test
+(Holm-corrected) is significant \emph{and} its MAPE is at least 5 points above the best;
+among the survivors the least burdensome is chosen, counting the routine pass as free.
+155 of 420 protocols survived, and the recommended one is the
+lightest of them.
+
+\begin{table}[h]\centering\small
+\caption{Where the protocols were excluded (selection on measurement error, $\delta = 5$).}
+\begin{tabular}{@{}l l r r@{}}\toprule
+Step & Best protocol at this step & Excluded & of which dynamic-only \\ \midrule
+Kidneys & \texttt{p03\_t35min\_A\_L} & 147 & 141 \\
+Salivary glands & \texttt{p10\_60min\_D} & 5 & 0 \\
+RTB & \texttt{p10\_t35min\_D} & 112 & 0 \\
+Primary tumour & \texttt{p09\_t20min\_A\_L} & 1 & 0 \\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{The delayed pass is indispensable.} All 141 protocols without one were excluded
+at the first step, on the kidneys. The best of them
+(\texttt{p01\_t60min}) reaches only
+32.8\,\% for the kidneys and
+28.4\,\% for the salivary glands.
+
+
+\textbf{The routine pass alone is not enough.} Arm~B --- two static passes and no dynamic
+imaging --- survives the rule, but it is clearly worse for RTB than the recommended
+protocol (39.4 against
+32.8\,\%) and worse for the primary tumour
+(53.9 against
+50.7\,\%). The single early pass is what separates them: it is the
+only sample taken while the tracer is still distributing.
+
+\section{Why one dynamic pass}\label{sec:passes}
+
+With the routine pass and the delayed pass in place, adding dynamic passes changes little.
+Over 1 to 10 passes the errors stay within
+24.0--25.5\,\% (kidneys),
+15.5--16.0\,\% (salivary glands) and
+50.6--51.7\,\% (primary tumour). Only RTB improves appreciably,
+from 32.8\,\% with one pass to 29.4\,\% at its best --- a gain of
+3.4 points, below the 5-point threshold the rule uses.
+
+\begin{table}[h]\centering\small
+\caption{Dynamic passes from injection, with the routine pass and a delayed pass (arm~C, D-optimal start). MAPE (\%), clinical scenario at 42 days.}
+\begin{tabular}{@{}c c r r r r@{}}\toprule
+Passes & Dynamic (min) & Kidneys & Salivary glands & RTB & Primary tumour \\ \midrule
+\bfseries 1 & \bfseries 6 & \bfseries 24.4 & \bfseries 15.9 & \bfseries 32.8 & \bfseries 50.7 \\
+2 & 12 & 25.5 & 16.0 & 30.8 & 50.6 \\
+3 & 18 & 24.4 & 15.7 & 30.1 & 50.7 \\
+4 & 24 & 24.2 & 15.7 & 29.5 & 51.0 \\
+5 & 30 & 24.1 & 15.5 & 29.4 & 51.1 \\
+6 & 36 & 24.0 & 15.7 & 29.8 & 51.7 \\
+7 & 42 & 24.0 & 15.6 & 29.9 & 50.9 \\
+8 & 48 & 24.3 & 15.5 & 29.8 & 50.6 \\
+9 & 54 & 24.3 & 15.5 & 30.2 & 50.6 \\
+10 & 60 & 24.3 & 15.5 & 30.9 & 50.9 \\
+\bottomrule\end{tabular}\end{table}
+
+Without the routine pass (arm~A) many more passes are needed and the kidney error never
+comes as low: six passes plus a delayed pass give
+25.4\,\% for the kidneys, against
+24.4\,\% for the recommended protocol, which scans for
+30~min less.
+If RTB accuracy matters to you, 4--5 dynamic passes instead of one buys about
+3.4 points there; nothing else improves.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{figures/mape_vs_passes.pdf}
+\caption{MAPE against the number of dynamic passes, with and without the routine pass and the delayed pass. One dynamic-only point lies off scale in the tumour panel (one pass, no delayed pass: 354.7\%).}\end{figure}
+\section{The delayed pass: when, and why it matters}\label{sec:late}
+
+\textbf{Timing.} \iso{68}{Ga} has a 68-min half-life.
+The previous version searched delayed starts up to five half-lives (5.6~h) and every
+criterion chose the last point allowed, which left open whether a later pass would be
+better. The search now runs to ten half-lives,
+11.28~h, and the answer is no: the optimum is interior.
+For the recommended protocol the D-optimal start is 6.25~h. Profiling the
+criteria all the way to 168~h does not move any optimum
+(efficiency 1.00 at every pass count).
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{figures/late_start.pdf}
+\caption{Optimal delayed-pass start against the number of dynamic passes, by criterion. The dashed line is the ten-half-life search limit; no optimum reaches it.}\end{figure}
+
+\textbf{What it adds.} Dropping the delayed pass from the recommended protocol costs:
+
+\begin{table}[h]\centering\small
+\caption{Effect of the delayed pass on the recommended protocol. MAPE (\%), clinical scenario at 42 days, 300 patients, paired Wilcoxon.}
+\begin{tabular}{@{}l r r r r@{}}\toprule
+Protocol & Kidneys & Salivary glands & RTB & Primary tumour \\ \midrule
+Without the delayed pass & 39.0 & 33.5 & 50.1 & 53.6 \\
+With the delayed pass & 24.4 & 15.9 & 32.8 & 50.7 \\
+\textit{Difference} & -14.6 & -17.6 & -17.2 & -2.9 \\
+$p$ & $<$0.001 & $<$0.001 & $<$0.001 & 0.118 \\
+\bottomrule\end{tabular}\end{table}
+
+The delayed pass is the only late sample, so without it the slow part of the kinetics ---
+how quickly the kidneys and salivary glands release the tracer --- has to be guessed. The
+primary-tumour gain is not significant: tumour errors vary too much between patients.
+
+\section{Starting the dynamic pass later does not help}
+
+Arm~D moved the dynamic block to $t_0 = 5, 10, \ldots, 60$~min. Holding the structure
+fixed at one pass plus a delayed pass, the kidney error varies between
+24.2 and
+35.8\,\% with no usable trend, and
+every variant is worse for RTB than starting at injection together with the routine pass
+(40.0\,\% at best, against
+32.8\,\%). The best arm-D protocol overall,
+\texttt{p03\_t05min\_A\_L}, needs
+18~min of dynamic scanning and is no better.
+Starting at the injection stays the right choice.
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{figures/armD_start.pdf}
+\caption{One dynamic pass plus a delayed pass, as the start of the pass moves away from the injection.}\end{figure}
+\section{How to acquire it}
+
+\textbf{Setup.} Position the patient before injection with the field of view starting at
+the top of the head. Six 22.5-cm beds cover
+135~cm, head to mid-thigh. Keep the same bed positions
+and the same head-to-toe order in all three passes.
+
+\begin{table}[h]\centering\small
+\caption{Acquisition schedule of the recommended protocol. Times are minutes after injection unless marked h.}
+\begin{tabular}{@{}l l l l l l@{}}\toprule
+Bed & Axial range (cm) & Main organ & Dynamic pass (min) & Routine pass (min) & Delayed pass (h) \\ \midrule
+B1 & 0.0--22.5 & Salivary glands & 0.00--0.75 & 60.00--62.25 & 6.250--6.287 \\
+B2 & 22.5--45.0 & -- & 1.00--1.75 & 62.50--64.75 & 6.292--6.329 \\
+B3 & 45.0--67.5 & Kidneys & 2.00--2.75 & 65.00--67.25 & 6.333--6.371 \\
+B4 & 67.5--90.0 & Primary tumour & 3.00--3.75 & 67.50--69.75 & 6.375--6.412 \\
+B5 & 90.0--112.5 & -- & 4.00--4.75 & 70.00--72.25 & 6.417--6.454 \\
+B6 & 112.5--135.0 & -- & 5.00--5.75 & 72.50--74.75 & 6.458--6.496 \\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{What the prediction needs from the images.}
+\begin{itemize}\itemsep1pt
+\item Reconstruct every bed of every pass separately, keeping its true start time and duration.
+\item Log the injection time and the actual start and duration of each bed. The fit uses
+      the recorded times, not the nominal schedule.
+\item Segment the salivary glands, kidneys, primary tumour and the other lesions on each
+      bed image. For regions that span several beds the model uses the fraction of the
+      region in each bed.
+\item Use the same reconstruction settings for all three passes.
+\end{itemize}
+
+\section{PET-to-therapy interval}
+\begin{table}[h]\centering\small
+\caption{MAPE (\%) of the recommended protocol against the PET-to-therapy interval, clinical scenario.}
+\begin{tabular}{@{}c r r r r@{}}\toprule
+Interval (days) & Kidneys & Salivary glands & RTB & Primary tumour \\ \midrule
+0 & 23.7 & 15.0 & 31.9 & 49.2 \\
+14 & 23.9 & 15.1 & 32.1 & 49.6 \\
+28 & 24.1 & 15.4 & 32.4 & 50.1 \\
+\bfseries 42 & \bfseries 24.4 & \bfseries 15.9 & \bfseries 32.8 & \bfseries 50.7 \\
+56 & 24.9 & 16.6 & 33.4 & 51.5 \\
+70 & 25.5 & 17.5 & 34.1 & 52.5 \\
+84 & 26.4 & 18.6 & 35.1 & 53.8 \\
+\bottomrule\end{tabular}\end{table}
+
+The errors rise steadily but gently: from same-day to 12 weeks they grow by
+2.7 (kidneys), 3.6 (salivary glands),
+3.2 (RTB) and 4.6
+(primary tumour) points. In the model only tumour growth changes with the interval, so
+real interval effects are probably larger: disease progression, renal function and
+intervening treatment are not modelled. Record the actual interval for every patient.
+
+\section{Testing the prediction in your study}
+
+The delayed pass only adds data, so each patient's dose can be predicted twice --- with
+and without it --- and both compared with the measured post-therapy doses. The simulation
+predicts that adding it lowers the error by
+14.6 (kidneys),
+17.6 (salivary glands),
+17.2 (RTB) and
+2.9 (primary tumour) points.
+
+\begin{table}[h]\centering\small
+\caption{Chance of detecting the simulated gain from the delayed pass (paired Wilcoxon, $p < 0.05$), by number of patients. Resampled with replacement from the 300 simulated patients, 2000 draws.}
+\begin{tabular}{@{}c r r r r@{}}\toprule
+Patients & Kidneys & Salivary glands & RTB & Primary tumour \\ \midrule
+20 & 60\% & 90\% & 48\% & 1\% \\
+30 & 77\% & 98\% & 70\% & 1\% \\
+50 & 96\% & 100\% & 90\% & 1\% \\
+100 & 100\% & 100\% & 100\% & 3\% \\
+150 & 100\% & 100\% & 100\% & 6\% \\
+200 & 100\% & 100\% & 100\% & 9\% \\
+300 & 100\% & 100\% & 100\% & 18\% \\
+\bottomrule\end{tabular}\end{table}
+
+About 20--30 patients suffice for the salivary glands and roughly 50 for the kidneys and
+RTB. The primary-tumour gain cannot be demonstrated at any feasible size --- it is not
+significant even in the 300 simulated patients. These figures are optimistic: they assume
+the reference dose is exact, whereas post-therapy SPECT/CT dosimetry has its own error.
+
+\section{Fitting with and without the population prior}
+
+Every number in this report comes from fits that use only the patient's own images, within
+wide parameter bounds. A Gaussian population prior is available, but the published
+populations describe [\iso{177}{Lu}]Lu-PSMA-617, not PSMA-11, so using it would build
+PSMA-617 values into PSMA-11 patients. The table below shows what that choice costs and
+what it avoids, for the recommended protocol.
+
+\begin{table}[h]\centering\small
+\caption{The recommended protocol fitted without and with the population prior. Clinical scenario, therapy 42 days after the PET.}
+\begin{tabular}{@{}l r l r l@{}}\toprule
+& \multicolumn{2}{c}{No prior (used here)} & \multicolumn{2}{c}{With prior} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Region & MAPE (\%) & Median [IQR] & MAPE (\%) & Median [IQR] \\ \midrule
+Kidneys & 24.4 & -2.2 [-19.2, 20.9] & 19.3 & -17.1 [-27.2, -2.6] \\
+Salivary glands & 15.9 & 2.5 [-10.3, 15.5] & 12.9 & -0.6 [-11.3, 11.8] \\
+RTB & 32.8 & 1.1 [-23.8, 27.1] & 22.2 & -16.2 [-30.5, 2.4] \\
+Primary tumour & 50.7 & 4.8 [-39.0, 54.7] & 26.4 & -14.8 [-30.9, 16.2] \\
+\bottomrule\end{tabular}\end{table}
+
+The prior lowers every MAPE, by 24.3 points for
+the primary tumour, and pays for it with bias. With the prior the median error is
+-17.1\,\% for the kidneys, -16.2\,\% for
+RTB and -14.8\,\% for the primary tumour: doses are systematically
+underestimated. Without it every median lies within
+4.8\,\% of zero. For a study whose purpose is to
+measure how well the prediction works, an unbiased but noisier estimate is the safer basis.
+
+
+The prior also changes what the selection rule picks and how much the delayed pass appears
+to matter. With the prior the rule selects
+\texttt{soc\_D} --- two static passes, no dynamic pass ---
+and the delayed pass seems to buy only
+1.4 points for the kidneys, against
+14.6 without it. That is the prior
+supplying the late kinetics that the delayed pass is there to measure, which is precisely
+what a PSMA-11 study cannot assume.
+
+\section{Caveats}\label{sec:caveats}
+\begin{itemize}\itemsep3pt
+\item \textbf{Red marrow is not assessed.} The previous version reported a
+``red bone marrow'' error. That column is the remaining tumour burden: the dynamic-only
+six-pass protocol reproduces its values exactly
+(50.7\,\% here, 50.7\,\% there),
+while the true red-marrow MAPE of that protocol is
+0.1\,\%. Red-marrow dose in this
+model is driven by the plasma curve, whose parameters are not fitted, so its error is
+near zero by construction and carries no information about the protocol.
+\item \textbf{PSMA-11 versus PSMA-617.} The simulations use \iso{68}{Ga}-PSMA-617
+kinetics. Fitting without a population prior keeps PSMA-617 population values out of the
+prediction, but the model structure and the parameter bounds still come from PSMA-617.
+Absolute error values will differ for PSMA-11; the protocol conclusions should hold.
+\item \textbf{Simulation only.} All results come from virtual patients generated
+from published PBPK populations. They have not been checked against measured doses.
+\item \textbf{Noise.} The noise coefficients were measured on a 26-cm reconstruction
+and applied to 22.5-cm beds. If sensitivity scales with axial length, the true noise would
+be about 7\,\% higher.
+\item \textbf{The routine pass is assumed to be
+15~min.} That is 6 beds at 2.5~min, a normal whole-body pass
+on this geometry. If your routine pass is shorter, its noise rises as
+$1/\sqrt{\Delta t}$, and the case for the single dynamic pass weakens.
+\item \textbf{Interval model.} Only tumour growth changes with the interval; a
+random biological change of each parameter (SD 10\%) is applied identically at every
+interval.
+\end{itemize}
+\section{How the recommendation was derived}
+
+\textbf{Virtual patients.} 300 virtual patients from a published PBPK population placed
+the delayed pass; a second, independent set of 300 tested the protocols.
+
+\textbf{Protocols.} 420 protocols on a 6-bed, 22.5-cm scanner
+(Section~\ref{sec:families}), each with and without one
+15-min delayed pass. Delayed starts were searched from 30~min
+after the last preceding pass to 11.28~h
+(ten half-lives) in 0.5-h steps, and placed by the D-, A- and L-optimal criteria.
+
+\textbf{Images and noise.} Each bed image was simulated with count-dependent noise,
+$\sigma^2 = \alpha_k^2\,\bar{A}\,T_{\mathrm{ref}}/\Delta t$, using coefficients
+measured on a clinical scanner.
+
+\textbf{Prediction.} For each virtual patient and protocol the model was fitted to the
+noisy data \emph{without a population prior} (parameter bounds only) and used to predict
+the [\iso{177}{Lu}]Lu-PSMA-617 dose for therapy 42 days later, including uncertain
+tumour growth and biological change.
+
+\textbf{Selection.} Predicted and true doses were compared by MAPE, region by region, in
+the order kidneys, salivary glands, RTB, primary tumour. A protocol was excluded only if
+it was significantly worse (paired Wilcoxon, Holm-corrected) \emph{and} at least 5 points
+worse; among the survivors the least burdensome was chosen, the routine pass counting as
+no burden.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{figures/violin_selected.pdf}
+\caption{Per-patient relative error of four protocols, clinical scenario at 42 days, 300 patients. Within each region the four violins run left to right in legend order. \textbf{Blue}: the recommended protocol --- one 6-min pass (0--6 min) + the routine 60--75 min pass + a delayed pass at 6.25 h. \textbf{Orange}: the best protocol with no delayed pass --- one pass, 60--66 min. \textbf{Green}: the protocol proposed in the previous version of this document --- 6 passes (0--36 min) + a delayed pass at 6.10 h. \textbf{Yellow}: the best protocol without the routine pass --- 5 passes (0--30 min) + a delayed pass at 8.00 h. The horizontal line is zero error; the bar inside each violin is the median. The axis is cut at $+150$\%; the figure above each violin is the number of the 300 patients that fall above the cut (none fall below $-100$\%). Nearly all of the off-scale mass belongs to the protocol with no delayed pass, whose primary-tumour error exceeds $+150$\% in 50 patients.}\end{figure}
+\end{document}

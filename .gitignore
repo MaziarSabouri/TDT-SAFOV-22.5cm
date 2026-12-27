@@ -14,3 +14,6 @@ TDT-SAFOV-26cm-PAPER/
 *.zip
 results_late_window_SAFOV*/
 Results_*/
+
+# tectonic: a 36 MB static LaTeX binary, downloaded not authored
+report_22.5cm/tectonic

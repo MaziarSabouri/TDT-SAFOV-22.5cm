@@ -1,0 +1,42 @@
+TITLE
+Six minutes and one return visit: minimizing the pretherapy [68Ga]Ga-PSMA-617
+PET protocol for [177Lu]Lu-PSMA-617 dosimetry on a 22.5-cm axial-FOV PET/CT
+
+OBJECTIVES
+Pretherapy dosimetry needs several time points, conflicting with routine PET
+workflow. In a virtual theranostic trial we sought the smallest [68Ga]Ga-
+PSMA-617 protocol that still predicts first-cycle [177Lu]Lu-PSMA-617 absorbed
+doses on a conventional 22.5-cm axial-FOV PET/CT.
+
+METHODS
+A PBPK digital twin generated two independent 300-patient cohorts. Acquisition
+was 6-bed step-and-shoot over 135 cm: 6-min dynamic passes (45 s/bed) and
+15-min standard-of-care or delayed passes (135 s/bed), with patient-calibrated
+noise. 420 protocols spanned four arms - dynamic from injection; the routine
+60-75 min static alone; dynamic plus routine static; delayed-start dynamic -
+each with or without one delayed pass up to 11.3 h (10 half-lives). Fitting
+used iteratively reweighted least squares, no population prior. Predicted
+doses were compared with truth including tumor growth and biological change
+over 42 d. A protocol was discarded only if significantly worse (paired
+Wilcoxon, Holm) AND >=5 MAPE points worse, sequentially over kidneys, salivary
+glands, remaining tumor burden (RTB) and primary tumor; survivors ranked by burden.
+
+RESULTS
+The minimum protocol was one 6-min pass from injection + the routine 60-75 min
+static + one 15-min delayed pass at 6.25 h: MAPE 24.4% kidneys, 15.9% salivary
+glands, 32.8% RTB, 50.7% primary tumor; median relative error -2.2% (IQR
+-19.2, 20.9), kidneys. The delayed pass was indispensable - all 141 dynamic-
+only protocols were eliminated at the kidney step, and removing it raised MAPE
+to 39.0%, 33.5% and 50.1% (P<1e-13). Extending the dynamic scan from 6 to 60
+min changed kidney MAPE by <1.5 points and RTB by <=3.9, below the 5-point
+margin. Two static passes alone matched kidneys (24.2%) and salivary glands
+(16.4%) but were eliminated on RTB (39.4% vs 32.8%). The optimal delayed start
+was interior (6.25 h). Fifty patients gave 96% power for kidneys and 90% RTB;
+the primary tumor remained underpowered (18%, n=300).
+
+CONCLUSIONS
+On a 22.5-cm axial-FOV PET/CT, [68Ga]Ga-PSMA-617 dosimetry cannot rest on the
+routine static scan alone, nor on two static passes: a delayed acquisition is
+required. The dynamic demand is minimal - 6 min at injection added to the
+routine scan, plus one 15-min return at ~6 h, matches a full 60-min dynamic
+study.
